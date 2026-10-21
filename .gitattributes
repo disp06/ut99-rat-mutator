@@ -1,0 +1,8 @@
+* text=auto
+*.bat text eol=crlf
+*.ini text eol=crlf
+*.int text eol=crlf
+*.uc text eol=crlf
+*.3d binary
+*.pcx binary
+*.png binary

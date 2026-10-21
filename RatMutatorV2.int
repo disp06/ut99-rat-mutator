@@ -1,0 +1,2 @@
+[Public]
+Object=(Name=RatMutatorV2.RatMutatorV2,Class=Class,MetaClass=Engine.Mutator,Description="Rat Mutator v2,Feign Death turns you into a 3D rat (third-person view) that grows with your frags.")
