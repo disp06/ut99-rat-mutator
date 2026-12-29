@@ -5,7 +5,7 @@ function PostBeginPlay()
 {
     local RushDummy P, Q;
     local RatBiteV3 W;
-    local NavigationPoint N;
+    local PlayerStart N;
     local string Result;
     Super.PostBeginPlay();
     foreach AllActors(class'PlayerStart',N)
