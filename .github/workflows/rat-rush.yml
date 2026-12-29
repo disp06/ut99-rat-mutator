@@ -1,0 +1,53 @@
+name: Rat Rush build
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare disposable UT99 server
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libc6-i386 lib32stdc++6 lib32z1
+          mkdir -p "$HOME/.utpg"
+          cd "$HOME/.utpg"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/mbovijn/ut99-build-tools/c12d08dbb3c3b78227bef713a8be2094e03d1066/src/ut-server-linux-436.tar.gz | tar xz --strip-components=1
+          curl -fsSL --retry 3 https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469c/OldUnreal-UTPatch469c-Linux-x86.tar.bz2 | tar xj
+          cd System
+          chmod +x ucc-bin
+          ls -l ucc-bin Botpack.u
+          LD_LIBRARY_PATH=. ldd ./ucc-bin
+      - name: Compile mutator
+        if: hashFiles('RatRush/Classes/*.uc') != ''
+        run: |
+          cp -r RatRush "$HOME/.utpg/"
+          mkdir -p dist/System
+          cp RatRush.int dist/System/
+          cp RUSH.txt dist/
+          cp -r CustomRatPkg "$HOME/.utpg/RatRushArt"
+          cd "$HOME/.utpg/RatRushArt"
+          ln -s Models MODELS
+          ln -s Textures TEXTURES
+          cd "$HOME/.utpg/System"
+          sed -e 's/\r$//' -e '/^EditPackages=/Id' -e '/^\[Editor.EditorEngine\]$/Ia EditPackages=Core\nEditPackages=Engine\nEditPackages=Editor\nEditPackages=UWindow\nEditPackages=Fire\nEditPackages=IpDrv\nEditPackages=UnrealShare\nEditPackages=UnrealI\nEditPackages=Botpack\nEditPackages=RatRushArt\nEditPackages=RatRush' Default.ini > RushMake.ini
+          grep EditPackages RushMake.ini
+          LD_LIBRARY_PATH=. ./ucc-bin make ini=RushMake.ini -nohomedir || { tail -100 ucc.log; exit 1; }
+          cp RatRush.u RatRushArt.u "$GITHUB_WORKSPACE/dist/System/"
+      - name: Load mutator on a local dedicated server
+        run: |
+          cd "$HOME/.utpg/System"
+          result=0
+          LD_LIBRARY_PATH=. timeout 25 ./ucc-bin server 'DM-Deck16][?game=Botpack.DeathMatchPlus?mutator=RatRush.RatRush?MinPlayers=3' -nohomedir -lanplay > smoke.log 2>&1 || result=$?
+          tail -70 smoke.log
+          test "$result" = 124
+          grep -F 'RatRush: loaded.' smoke.log
+          if grep -Ei 'critical:|accessed none|scriptwarning|runaway loop' smoke.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('dist/System/*.u') != ''
+        with:
+          name: RatRush-UT99
+          path: dist/

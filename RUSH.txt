@@ -1,0 +1,47 @@
+RAT RUSH  /  FERAL HUNT     v3     UT99 469
+============================================
+Close UT and extract this ZIP into the Unreal Tournament directory.
+System should contain RatRush.u, RatRushArt.u and RatRush.int.
+In Practice Session choose Rat Rush - Feral Hunt. Leave Rat Mutator v2 off.
+Try DM-Deck16][ with three bots and a frag limit of 40 to see every form.
+
+Press Feign Death to transform, or enter these optional console bindings.
+Use free keys only. Binding a key replaces its existing command.
+
+    set input R mutate rat
+    set input Q mutate ratsweep
+
+FIRE        Bite. Chain three hits with gaps under 1.65 seconds for a
+            Crusher with 50% more damage and 70% more knockback.
+ALT FIRE    Pounce. Your teeth stay active for up to 0.42 seconds.
+            A leap can hit once, including at takeoff.
+Q           After binding, spend two charges for a 360-degree tail sweep.
+            Deals 24 damage and launches nearby enemies. Walls block hits.
+            Costs charge even on a miss. Cooldown is 1.5 seconds.
+
+Earn one charge per bite, two per pounce and one extra for a killing bite.
+Only hits that reduce enemy health count. A killing bite restores up to
+15 health, capped at 100. Tail sweeps do not replenish charge.
+Save five charges to trigger six seconds of Frenzy automatically.
+Run 25% faster and cut attack delays by 32%. Charge pauses during Frenzy.
+Returning to human or dying ends the hunt and clears your bonuses.
+
+Blood scent points toward the nearest enemy with 50 health or less within
+1,500 units, even behind cover. Distance is rounded down in steps of 100.
+Your HUD shows scent, charge, combo and pounce recovery while transformed.
+The third-person camera is meant for close pursuit. Aim toward the target.
+
+Score <= 0    Mouse, quiet and quick
+Score 1-15    Rat
+Score 16-29   Growing rat
+Score 30+     Behemoth with heavy footsteps
+
+mutate rathunt     Current hunt hits, biting kills, charge and scent
+mutate ratinfo     Physical size and movement
+mutate ratscore 30 Offline or admin test. Raise frag limit above 30 first.
+
+Dedicated servers need both lines under [Engine.GameEngine]
+ServerPackages=RatRushArt
+ServerPackages=RatRush
+Map option  ?mutator=RatRush.RatRush
+For uninstall remove those two lines and the three RatRush files.
