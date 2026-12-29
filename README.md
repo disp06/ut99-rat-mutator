@@ -19,7 +19,7 @@ V3 shortens the vertical collision cylinder to better fit the model. Mouse, stan
 
 Use the [branch workflow](.github/workflows/rat-rush.yml) or stage CustomRatPkg as RatRushArt and copy RatRush into the UT root. Append EditPackages=RatRushArt followed by EditPackages=RatRush to the editor package list in a disposable build INI and run UCC make against that INI. Copy RatRush.int into System. The original build.bat targets v2 only.
 
-The CI-only RushCheck package runs a controlled sequence of reward calls with bots, checks charge consumption, sweep cooldown, combo reset and Frenzy timing, and stays out of the distribution. Test the camera, contact accuracy, HUD and multiplayer with live players.
+The CI-only RushCheck package runs a controlled sequence of strikes against test pawns, checks charge consumption, sweep cooldown, combo reset and Frenzy timing, and stays out of the distribution. Test the camera, contact accuracy, HUD and multiplayer with live players.
 
 ---
 

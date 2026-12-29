@@ -41,7 +41,7 @@ jobs:
         run: |
           cd "$HOME/.utpg/System"
           result=0
-          LD_LIBRARY_PATH=. timeout 25 ./ucc-bin server 'DM-Deck16][?game=Botpack.DeathMatchPlus?mutator=RatRush.RatRush,RushCheck.RushProbe?MinPlayers=3' -nohomedir -lanplay > smoke.log 2>&1 || result=$?
+          LD_LIBRARY_PATH=. timeout 12 ./ucc-bin server 'DM-Deck16][?game=Botpack.DeathMatchPlus?mutator=RatRush.RatRush,RushCheck.RushProbe?MinPlayers=3' -nohomedir -lanplay > smoke.log 2>&1 || result=$?
           tail -70 smoke.log
           grep -F "RushProbe passed" smoke.log
           test "$result" = 124
