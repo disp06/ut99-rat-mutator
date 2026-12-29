@@ -51,7 +51,7 @@ var Sound BehemothStepSound;
 
 var int RushCharge, RushCombo, RageSeconds, LeapSeconds;
 var string ScentText;
-var bool bHasPanel;
+var bool bHasPanel, bRunningHot;
 
 replication
 {
@@ -367,6 +367,8 @@ function bool ApplyScale(float S, optional bool bForce)
 	// Plant the rat's feet on the bottom of the cylinder.
 	P.PrePivot = vect(0,0,1) * (RatMut.MeshFootOffset * S - H);
 	P.GroundSpeed = SavedGroundSpeed * RatMut.SpeedFactorFor(S);
+    if (bRunningHot)
+        P.GroundSpeed *= 1.25;
 	P.Visibility = byte(FClamp(SavedVisibility * Sqrt(S), 24, 255));
 	UpdateEyeHeight(P);
 	return true;
@@ -513,9 +515,13 @@ function ServerTick(PlayerPawn P, float DeltaTime)
         Bite.HuntTick(P);
         if (bDead || bEnded || P.Health <= 0)
             return;
-        P.GroundSpeed = SavedGroundSpeed * RatMut.SpeedFactorFor(RatScale);
-        if (Bite.InRage())
-            P.GroundSpeed *= 1.25;
+        if (bRunningHot != Bite.InRage())
+        {
+            bRunningHot = Bite.InRage();
+            P.GroundSpeed = SavedGroundSpeed * RatMut.SpeedFactorFor(RatScale);
+            if (bRunningHot)
+                P.GroundSpeed *= 1.25;
+        }
     }
     CheckBumps(P, DeltaTime);
 	BehemothShake(P, DeltaTime);

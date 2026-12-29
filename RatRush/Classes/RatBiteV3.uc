@@ -150,6 +150,7 @@ function AltFire(float Value)
 	bCanClientFire = true;
 	ClientAltFire(Value);
 	DoBite(true);
+    LeapReady = Level.TimeSeconds + AttackDelay(true);
 	GotoState('AltFiring');
 }
 
@@ -302,7 +303,6 @@ function DoBite(bool bLunge)
         LaunchDir.Z = 0;
         LaunchDir = Normal(LaunchDir);
         P.AddVelocity(LaunchDir*LungeSpeed*FClamp(Sqrt(S),0.78,1.5)+vect(0,0,1)*LungeZ);
-        LeapReady = Level.TimeSeconds + AttackDelay(true);
         HuntUntil = Level.TimeSeconds + FMin(0.42,AttackDelay(true));
         NextProbe = Level.TimeSeconds + 0.025;
         bHunting = true;
@@ -401,6 +401,8 @@ function UpdateTrail(Pawn P)
 
 function HuntTick(Pawn P)
 {
+    if (Level.Game.bGameEnded)
+        return;
     if (bHunting && Level.TimeSeconds > HuntUntil)
         bHunting = false;
     if (bHunting && Level.TimeSeconds >= NextProbe)
@@ -417,6 +419,8 @@ function HuntTick(Pawn P)
     }
     if (Level.TimeSeconds > ComboUntil)
         ChainHits = 0;
+    if (Morph == None)
+        return;
     Morph.RushCharge = Charges;
     Morph.RushCombo = ChainHits;
     Morph.ScentText = Trail;

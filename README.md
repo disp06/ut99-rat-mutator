@@ -1,3 +1,28 @@
+# Rat Rush • Feral Hunt for UT99 469
+
+This branch builds **Rat Rush v3**. The original V2 source and tools remain available below. Enable only one rat mutator per match.
+
+![Original animated rat model](rat_preview.png)
+
+## Play v3
+
+Get the **RatRush-UT99** artifact from a successful Rat Rush build. Extract it into your game directory and enable **Rat Rush - Feral Hunt**. See [RUSH.txt](RUSH.txt) for controls, server setup and balance details.
+
+1. Press Feign Death to transform. Chase wounded enemies by following their scent.
+2. Alt-fire to pounce. Contact can land during the leap. Chain two more hits for a Crusher.
+3. Spend two charges with `mutate ratsweep` to clear space, or bank five for six seconds of Frenzy. Bind a free key with `set input Q mutate ratsweep`.
+4. Finish enemies with your teeth to recover up to 15 health. Returning to human clears your progress for that hunt.
+
+V3 shortens the vertical collision cylinder to better fit the model. Mouse, standard and giant half-heights are 7, 18 and 63 units. The camera, animated model and score-based growth carry over from v2.
+
+## Building v3
+
+Use the [branch workflow](.github/workflows/rat-rush.yml) or stage CustomRatPkg as RatRushArt and copy RatRush into the UT root. Append EditPackages=RatRushArt followed by EditPackages=RatRush to the editor package list in a disposable build INI and run UCC make against that INI. Copy RatRush.int into System. The original build.bat targets v2 only.
+
+The CI-only RushCheck package runs a controlled sequence of reward calls with bots, checks charge consumption, sweep cooldown, combo reset and Frenzy timing, and stays out of the distribution. Test the camera, contact accuracy, HUD and multiplayer with live players.
+
+---
+
 # Rat Mutator v2 for UT99 (v469)
 
 Feign Death turns you into a 3D rat, seen from behind in third person. Your score decides how big the rat is.

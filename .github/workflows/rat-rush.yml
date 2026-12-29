@@ -24,7 +24,7 @@ jobs:
       - name: Compile mutator
         if: hashFiles('RatRush/Classes/*.uc') != ''
         run: |
-          cp -r RatRush "$HOME/.utpg/"
+          cp -r RatRush RushCheck "$HOME/.utpg/"
           mkdir -p dist/System
           cp RatRush.int dist/System/
           cp RUSH.txt dist/
@@ -33,7 +33,7 @@ jobs:
           ln -s Models MODELS
           ln -s Textures TEXTURES
           cd "$HOME/.utpg/System"
-          sed -e 's/\r$//' -e '/^EditPackages=/Id' -e '/^\[Editor.EditorEngine\]$/Ia EditPackages=Core\nEditPackages=Engine\nEditPackages=Editor\nEditPackages=UWindow\nEditPackages=Fire\nEditPackages=IpDrv\nEditPackages=UnrealShare\nEditPackages=UnrealI\nEditPackages=Botpack\nEditPackages=RatRushArt\nEditPackages=RatRush' Default.ini > RushMake.ini
+          sed -e 's/\r$//' -e '/^EditPackages=/Id' -e '/^\[Editor.EditorEngine\]$/Ia EditPackages=Core\nEditPackages=Engine\nEditPackages=Editor\nEditPackages=UWindow\nEditPackages=Fire\nEditPackages=IpDrv\nEditPackages=UnrealShare\nEditPackages=UnrealI\nEditPackages=Botpack\nEditPackages=RatRushArt\nEditPackages=RatRush\nEditPackages=RushCheck' Default.ini > RushMake.ini
           grep EditPackages RushMake.ini
           LD_LIBRARY_PATH=. ./ucc-bin make ini=RushMake.ini -nohomedir || { tail -100 ucc.log; exit 1; }
           cp RatRush.u RatRushArt.u "$GITHUB_WORKSPACE/dist/System/"
@@ -41,8 +41,9 @@ jobs:
         run: |
           cd "$HOME/.utpg/System"
           result=0
-          LD_LIBRARY_PATH=. timeout 25 ./ucc-bin server 'DM-Deck16][?game=Botpack.DeathMatchPlus?mutator=RatRush.RatRush?MinPlayers=3' -nohomedir -lanplay > smoke.log 2>&1 || result=$?
+          LD_LIBRARY_PATH=. timeout 25 ./ucc-bin server 'DM-Deck16][?game=Botpack.DeathMatchPlus?mutator=RatRush.RatRush,RushCheck.RushProbe?MinPlayers=3' -nohomedir -lanplay > smoke.log 2>&1 || result=$?
           tail -70 smoke.log
+          grep -F "RushProbe passed" smoke.log
           test "$result" = 124
           grep -F 'RatRush: loaded.' smoke.log
           if grep -Ei 'critical:|accessed none|scriptwarning|runaway loop' smoke.log; then exit 1; fi

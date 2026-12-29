@@ -11,6 +11,19 @@ class RatCarcassV3 extends UTHumanCarcass;
 
 function CreateReplacement();
 
+// UT uses a fixed human offset on death and again when shrinking the corpse.
+function InitFor(Actor Other)
+{
+    Super.InitFor(Other);
+    PrePivot = Other.PrePivot;
+}
+
+function ReduceCylinder()
+{
+    Super.ReduceCylinder();
+    PrePivot = vect(0,0,1) * (36 * DrawScale - CollisionHeight);
+}
+
 function ChunkUp(int Damage)
 {
 	local UT_BloodBurst B;
